@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,7 +21,7 @@
                 <li>Sign Up</li>
             </ul>
         </nav>
-        <img src="./media/menu.png" alt="Menu">
+        <img src="./media/menu.png" alt="Menu" class="menu_icon">
     </div>
 
 </header>
@@ -41,12 +42,12 @@
 
                     <div>
                         <label>
-                            <input type="radio">
+                            <input id="roundWay" type="radio" name="trip_type" value="round" checked>
                             Round trip
                         </label>
 
                         <label>
-                            <input type="radio">
+                            <input id="oneWay" type="radio" name="trip_type"  value="one_way">
                             One way
                         </label>
 
@@ -54,9 +55,9 @@
 
                             <img src="./media/person_icon.png" alt="person_icon">
                             <div>
-                                <span><img src="./media/minus.png" alt="minus"></span>
-                                <span> 1 </span>
-                                <span><img src="./media/plus.png" alt="plus"></span>
+                                <span id="counter_minus"><img src="./media/minus.png" alt="minus"></span>
+                                <span id="counter_value">1</span>
+                                <span id="counter_plus"><img src="./media/plus.png" alt="plus"></span>
 
                             </div>
 
@@ -69,12 +70,12 @@
 
                         <label>
                             Departure
-                            <input type="text" placeholder="Your City/Station">
+                            <input type="text" placeholder="Your City/Station" name="departure_city">
                         </label>
 
                         <label>
                             Arrival
-                            <input type="text" placeholder="Where to?">
+                            <input type="text" placeholder="Where to?" name="arrival_city">
                         </label>
 
                     </div>
@@ -82,8 +83,8 @@
                     <div>
                         <p>Pick your lucky day</p>
                         <div>
-                            <input type="text" placeholder="Depart">
-                            <input type="text" placeholder="Return">
+                            <input id="departure" type="text" placeholder="Depart" name="departure_date">
+                            <input id="returnDate" type="text" placeholder="Return" name="return_date">
                         </div>
                     </div>
 
@@ -158,57 +159,7 @@
     <section id="faqs">
         <div class="wrapper">
             <h2>FAQs.</h2>
-            <div class="faq-list">
-                <details>
-                    <summary>Alpine Bus Journeys?
-                    </summary>
-                    <p>Forget crowded cities! Alpine Bus Journeys are your comfy seat with panoramic windows to
-                        breathtaking mountain vistas, charming villages, and air so fresh it might make you yodel
-                        (please don't, unless you're outside). It's transportation with a side of unparalleled scenery
-                        (and maybe a hairpin turn).</p>
-                </details>
-
-                <details>
-                    <summary>What about seating options?</summary>
-                    <p>Generally, you'll find comfy standard seats (great views, great value, maybe great new friends)
-                        and perhaps slightly better seats with extra legroom. All offer a front-row seat to the greatest
-                        show on Earth – the Alps!
-                    </p>
-                </details>
-                <details>
-                    <summary>What is the Alpine Wallet?</summary>
-                    <p>It's your digital stash of cash that makes booking bus tickets smoother than a perfectly paved
-                        mountain road. Load it up and watch your travel dreams become reality faster than a bus goes
-                        downhill.</p>
-                </details>
-                <details>
-                    <summary>My Altitude Score?</summary>
-                    <p>Your loyalty points for cruising the mountain roads! Higher scores might get you priority
-                        boarding (less elbowing for the best window seat!) or maybe just bragging rights among fellow
-                        peak-passengers who prefer four wheels.</p>
-                </details>
-                <details>
-                    <summary>Why a Bus Station Fee?</summary>
-                    <p>A small contribution to ensure the station is clean, has reasonably fresh mountain air (filtered
-                        from bus fumes), and enough signs pointing you towards your bus, not away from it. Sometimes
-                        covers the cost of moving rogue bicycles.</p>
-                </details>
-                <details>
-                    <summary>Why are buses late?</summary>
-                    <p>Sometimes it's the weather (snow happens!), sometimes a sudden flock of particularly slow-moving
-                        sheep on the road, and sometimes the driver just had to stop for a photo of that view. Or maybe
-                        they got stuck behind a tractor. Welcome to "Mountain Road Time"!</p>
-                </details>
-                <details>
-                    <summary>Peak Season Surcharge?</summary>
-                    <p>It's the little extra you pay to enjoy the authentic experience of sharing breathtaking views
-                        with a lot of your closest friends (who you haven't met yet) while strategically placing your
-                        bag in the overhead compartment. Guarantees a vibrant, energetic journey!</p>
-                </details>
-
-                </details>
-
-            </div>
+            <div class="faqs_container"></div>
         </div>
 
     </section>
@@ -282,7 +233,9 @@
     </div>
 </footer>
 
-<script></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ru.js"></script>
+<script src="index.js"></script>
 
 
 </body>

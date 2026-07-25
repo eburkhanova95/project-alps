@@ -15,7 +15,7 @@
     --good-yellow: #ffc501;
     --bg-gray: #f5f5f5;
     --font-family: "Poppins", sans-serif;
-}
+} 
 
 body {
     font-family: var(--font-family);
@@ -321,72 +321,48 @@ h3 {
     gap: 125px;
 }
 
-/*FAQ*/
+
+
+/* FAQs */
 #faqs {
-    padding: 128px 0 0;
+    padding: 128px 0 250px 0;
 }
 
-#faqs .faq-list {
-
-    padding: 40px 0 250px;
-
+#faqs .faqs_container details {
+    border-bottom: 1px solid #aaa;
+    padding: 0;
 }
 
-#faqs .faq-list details {
-    border-bottom: 1px solid var(--primary-grey);
-}
-
-#faqs .faq-list details:last-child {
-    border-bottom: none;
-}
-
-#faqs .faq-list summary {
-    font-size: 18px;
-    font-weight: 500;
-    line-height: 1.2;
-    text-align: justify;
-    list-style-type: none;
+#faqs .faqs_container details > summary {
+    list-style: none;
     cursor: pointer;
+    padding: 22px 0;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 0 16px;
 
+    font-size: 18px;
+    font-weight: 500;
 }
 
-#faqs .faq-list summary::-webkit-details-marker {
-    display: none;
+#faqs .faqs_container details > summary::after {
+    content: "+";
+    font-size: 24px;
+    font-weight: 500;
 }
 
-#faqs .faq-list summary::after {
-    content: "";
-    width: 13px;
-    height: 13px;
-    background-image: url("./media/plus_faq.png");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
+#faqs .faqs_container details[open] > summary::after {
+    content: "×"
 }
 
-#faqs .faq-list details[open] summary::after {
-    content: "";
-    width: 13px;
-    height: 13px;
-    background-image: url("./media/xmark.png");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
+#faqs .faqs_container details > p {
+    padding: 0 0 20px;
+    max-width: 1250px;
 
-}
-
-#faqs .faq-list p {
-    padding: 16px 16px 16px;
     font-size: 16px;
-    font-weight: 400;
-    line-height: 1.4;
-    text-align: justify;
+    line-height: 1.3;
 }
-
 
 /*Contacts*/
 
@@ -488,6 +464,10 @@ footer .footer_right {
         width: 704px;
 
     }
+    .header > div {
+        flex-wrap: wrap;
+    }
+
 
     .header > div > img:last-child {
         display: inline;
@@ -498,11 +478,17 @@ footer .footer_right {
         background-color: var(--primary-blue);
         color: var(--white);
         padding: 64px 20px;
-        position: absolute;
         left: 0;
         top: 116px;
+        order: 3;
+        width: 100%;
+        margin-top: 32px;
 
 
+    }
+    
+    .header nav.menu_active {
+        display: block;
     }
 
     .header ul {
@@ -656,6 +642,8 @@ footer .footer_right {
 
     .header nav {
         top: 99px;
+        padding: 56px 22px 96px;
+        margin-top: 32px;
     }
 
     .header ul {
@@ -689,10 +677,19 @@ footer .footer_right {
         font-weight: 400;
     }
 
+    #tickets form > div:nth-child(2) ,
+    #tickets form > div:nth-child(3)  {
+      
+        font-size: 12px;
+        font-weight: 400;
+    }
+    
     #tickets form > div:nth-child(2) input,
     #tickets form > div:nth-child(3) input {
         border-radius: 10px;
         width: 320px;
+        font-size: 12px;
+        font-weight: 400;
     }
 
     #tickets form > div:nth-child(3) input {
@@ -814,7 +811,7 @@ footer .footer_right {
         padding: 30px;
         width: 320px;
         height: 341px;
-        top: -97px;
+        top: -50px;
 
     }
 
